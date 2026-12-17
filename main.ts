@@ -38,6 +38,13 @@ const caps: DossierCaps = {
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
 };
+// Hushmill nests its static game in game/game/, so every file of the tree
+// costs one entry more than the kit's flat count: leave the outer root room.
+const nestedCaps: DossierCaps = {
+  ...caps,
+  game_max_files: (caps.game_max_files ?? 993) - 1,
+};
+void nestedCaps;
 try {
   writeFileSync(
     join(out, 'dossier.json'),
