@@ -1,0 +1,72 @@
+// Round 5, The Pattern Loft: a heist. The pattern silk waits behind a lock in
+// the sample room, and the brass eye in the centre calls every warden when you
+// cross its beam.
+
+export const round5PatternLoft = {
+  id: 5,
+  name: 'The Pattern Loft',
+  kind: 'heist',
+  par: 115,
+  objective: 'Steal the Pattern Silk',
+  spawn: { x: 140, y: 150 },
+  exit: { x: 822, y: 279, side: 'right', room: 'SAMPLE ROOM' },
+  prize: { x: 764, y: 300, name: 'Pattern Silk' },
+  rooms: [
+    { name: 'DESIGN ROOM', x: 30, y: 70, w: 200, h: 160 },
+    { name: 'CARD CUTTING', x: 320, y: 64, w: 220, h: 150 },
+    { name: 'JACQUARD HALL', x: 620, y: 70, w: 200, h: 150 },
+    { name: 'SAMPLE ROOM', x: 620, y: 250, w: 202, h: 160 },
+    { name: 'PUNCH ROOM', x: 30, y: 330, w: 200, h: 160 },
+    { name: 'DRAWING FLOOR', x: 320, y: 300, w: 220, h: 220 },
+    { name: 'HEDDLE STORE', x: 620, y: 460, w: 200, h: 80 },
+  ],
+  centre: null,
+  doors: [
+    { between: ['DESIGN ROOM', 'CARD CUTTING'], side: 'right', at: 120 },
+    { between: ['CARD CUTTING', 'JACQUARD HALL'], side: 'right', at: 110 },
+    { between: ['JACQUARD HALL', 'SAMPLE ROOM'], side: 'bottom', at: 700 },
+    { between: ['PUNCH ROOM', 'DRAWING FLOOR'], side: 'right', at: 400 },
+    { between: ['DRAWING FLOOR', 'SAMPLE ROOM'], side: 'right', at: 360 },
+    { between: ['DRAWING FLOOR', 'HEDDLE STORE'], side: 'bottom', at: 430 },
+    { between: ['HEDDLE STORE', 'SAMPLE ROOM'], side: 'top', at: 700 },
+    { between: ['DESIGN ROOM', 'PUNCH ROOM'], side: 'bottom', at: 100 },
+  ],
+  wardens: [
+    { name: 'TAMSIN', route: [{ x: 90, y: 110 }, { x: 190, y: 110 }, { x: 190, y: 200 }, { x: 90, y: 200 }], loop: true, coneAngle: 0 },
+    { name: 'GARNET', route: [{ x: 360, y: 100 }, { x: 500, y: 100 }], loop: false, coneAngle: Math.PI / 2 },
+    { name: 'WICK', route: [{ x: 660, y: 100 }, { x: 770, y: 100 }, { x: 770, y: 180 }, { x: 660, y: 180 }], loop: true, coneAngle: Math.PI },
+    { name: 'PELL', route: [{ x: 80, y: 370 }, { x: 200, y: 370 }, { x: 200, y: 450 }, { x: 80, y: 450 }], loop: true, coneAngle: Math.PI / 2 },
+    { name: 'HOLLIS', route: [{ x: 360, y: 340 }, { x: 500, y: 340 }, { x: 500, y: 460 }, { x: 360, y: 460 }], loop: true, coneAngle: 0 },
+  ],
+  bales: [
+    [50, 100, 2], [150, 100, 3], [350, 90, 2], [480, 90, 2],
+    [650, 100, 2], [760, 100, 2], [650, 280, 3], [700, 200, 2],
+    [50, 360, 2], [150, 380, 2], [350, 330, 2], [480, 330, 2], [350, 460, 2], [480, 460, 2],
+    [650, 480, 2], [740, 480, 2],
+  ],
+  rugs: [{ x: 100, y: 140, w: 70, h: 50 }, { x: 360, y: 380, w: 90, h: 60 }],
+  looms: [{ x: 640, y: 120, w: 56, h: 24 }, { x: 700, y: 120, w: 56, h: 24 }, { x: 370, y: 400, w: 56, h: 24 }],
+  lanterns: [
+    { x: 140, y: 140 }, { x: 410, y: 130 }, { x: 720, y: 140 }, { x: 720, y: 320 },
+    { x: 120, y: 420 }, { x: 420, y: 420 }, { x: 700, y: 500 },
+  ],
+  lamps: [
+    { x: 140, y: 140, lit: true }, { x: 720, y: 320, lit: true }, { x: 420, y: 420, lit: true }, { x: 700, y: 500, lit: true },
+  ],
+  loot: [
+    { x: 160, y: 180, amount: 45, label: 'patterns' },
+    { x: 430, y: 160, amount: 40, label: 'cards' },
+    { x: 700, y: 160, amount: 50, label: 'silk' },
+    { x: 160, y: 440, amount: 35, label: 'punches' },
+    { x: 430, y: 420, amount: 45, label: 'drawing' },
+  ],
+  silkTotal: 3,
+  bells: [{ a: 'TAMSIN', b: 'PELL', seconds: 50 }],
+  loomBeat: 1.7,
+  cart: null,
+  sluice: null,
+  brassEye: { x: 520, y: 300 },
+  prizeLock: { x: 764, y: 300, tumblers: 3 },
+  boards: [{ x: 270, y: 250, w: 90, h: 26 }],
+  tutorial: null,
+};
